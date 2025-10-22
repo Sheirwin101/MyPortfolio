@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="Images/Propayl.png">
+  <title>Sheirwin | Portfolio</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- NAVBAR  -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="#" class="logo" id="logo-text">SHRWN</a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#resume">Resume</a></li>
+        <li><a href="#projects & activities">Proj & Act</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="menu-toggle" id="menu-toggle">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <button class="dark-mode-toggle" id="darkModeToggle" title="Toggle Dark Mode">
+        <i class="fas fa-moon"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!--  HERO SECTION  -->
+  <section class="hero" id="home">
+    <div class="hero-container">
+      <div class="profile-section">
+        <div class="profile-image-container">
+          <img src="Images/Propayl.png" alt="Sheirwin Alegonero Conde" class="profile-image" id="profileImg">
+          <div class="profile-decoration"></div>
+        </div>
+        <blockquote class="profile-quote">
+          "I may have little in wealth, but I'm rich in kindness and integrity."
+        </blockquote>
+        <div class="social-links">
+          <a href="https://www.facebook.com/share/1A5R3W57Hv/?mibextid=wwXIfr" target="_blank" class="social-link facebook" title="Facebook">
+            <i class="fa-brands fa-facebook"></i><span class="tooltip">Facebook</span>
+          </a>
+          <a href="https://github.com/Sheirwin101" target="_blank" class="social-link github" title="GitHub">
+            <i class="fa-brands fa-github"></i><span class="tooltip">GitHub</span>
+          </a>
+          <a href="https://www.tiktok.com/@sheirwin1" target="_blank" class="social-link tiktok" title="Tiktok">
+            <i class="fa-brands fa-tiktok"></i><span class="tooltip">Tiktok</span>
+          </a>
+          <a href="https://www.instagram.com/shararotb" target="_blank" class="social-link instagram" title="Instagram">
+            <i class="fa-brands fa-instagram"></i><span class="tooltip">Instagram</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-content">
+        <p class="hero-subtitle">Welcome to my portfolio</p>
+        <h1 class="hero-title">I'm <span class="name">Sheirwin Conde</span></h1>
+        <p class="hero-description" id="fadeText"></p>
+        <div class="hero-stats">
+          <div class="stat">
+            <span class="stat-number">3rd</span>
+            <span class="stat-label">Year Student</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number">Always</span>
+            <span class="stat-label">Dedicated</span>
+          </div>
+        </div>
+        <div class="hero-cta">
+          <a href="#contact" class="btn btn-primary">Get In Touch</a>
+          <a href="#about" class="btn btn-secondary">Learn More</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="profileModal" class="modal">
+    <span class="close-btn" id="closeProfileModal">&times;</span>
+    <img class="modal-content" id="modalProfileImg">
+  </div>
+
+   <!-- ABOUT SECTION -->
+  <section class="about" id="about">
+    <div class="section-container">
+      <div class="section-header">
+        <h2 class="section-title">About Me</h2>
+      </div>
+
+      <div class="about-hero">
+        <div class="about-image-wrapper">
+          <img src="Images/mii.jpg" alt="Sheirwin Alegonero Conde" class="about-image" id="about-img" onclick="openImageModal(currentImageIndex)">
+        </div>
+
+        <div class="about-info">
+          <span class="about-role">Studying Bachelor of Science in Information Technology</span>
+          <p class="about-description">
+            As an information technology student, I'm still in the process of learning and exploring different areas of IT, driven by curiosity and a passion for growth.
+          </p>
+
+          <div class="about-details">
+            <div class="detail-item"><strong>Name:</strong> Sheirwin Alegonero Conde</div>
+            <div class="detail-item"><strong>Age:</strong> 21</div>
+            <div class="detail-item"><strong>Birthdate:</strong> December 11, 2003</div>
+            <div class="detail-item"><strong>From:</strong> Digos City, Davao del Sur, Philippines</div>
+          </div>
+
+          <div class="about-story">
+            <div class="verse-box">
+              <h3 class="verse-title">Deuteronomy 31:6</h3>
+            </div>
+            <p class="verse-text">
+              "Be strong and courageous. Do not be afraid or terrified because of them, for the LORD your God goes with you; he will never leave you nor forsake you."
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="interests-section" id="about">
+      <div class="section-header">
+        <h3 class="interests-title">Interests/Hobbies</h3>
+      </div>
+      <div class="carousel-wrapper">
+        <button class="carousel-nav prev" id="prevBtn">‹</button>
+        <button class="carousel-nav next" id="nextBtn">›</button>
+        <div class="carousel-container">
+          <div class="carousel-track" id="carouselTrack"></div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalTitle"></h2>
+        <button class="close-btn" id="closeBtn">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <div id="imageModal" class="modal" onclick="closeImageModal()">
+    <span class="close-btn" onclick="closeImageModal()">&times;</span>
+    <div class="modal-content" id="modalContent" onclick="event.stopPropagation()">
+      <img src="Images/mii.jpg" class="modal-gallery-image">
+      <img src="Images/miiiiiiii2.jpg" class="modal-gallery-image">
+      <img src="Images/miiiii3.jpg" class="modal-gallery-image">
+    </div>
+  </div>
+
+  <!-- INSPIRATION SECTION -->
+  <section class="inspiration" id="about">
+    <div class="slideshow-container">
+      <div class="section-header">
+        <h2 class="section-title">Who Inspires Me</h2>
+        <p>"Grateful for my family and girlfriend who always support and inspire me."❤️</p>
+        <div class="photo-row">
+          <img src="Images/myangel.jpg" class="enlargeable">
+          <img src="Images/myangel2.jpg" class="enlargeable">
+          <img src="Images/herher.jpg" class="enlargeable">
+          <img src="Images/herherher.jpg" class="enlargeable">
+          <img src="Images/Background.jpg" class="enlargeable">
+          <img src="Images/uss.jpg" class="enlargeable">
+          <img src="Images/asd.jpg" class="enlargeable">
+          <img src="Images/123.jpg" class="enlargeable">
+          <img src="Images/papa.jpg" class="enlargeable">
+          <img src="Images/fam pic.jpg" class="enlargeable">
+          <img src="Images/fams.jpg" class="enlargeable">
+          <img src="Images/mamapapaaa.jpg" class="enlargeable">
+        </div>
+        <p>
+          My family and my girlfriend are my greatest motivations. They’ve been with me through every up and down, giving me strength and reminding me why I should keep going. Their love and support inspire me to do my best every day.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div id="image-lightbox" class="image-lightbox" aria-hidden="true">
+    <div class="lightbox-backdrop"></div>
+    <div class="lightbox-content">
+      <button class="lightbox-close" aria-label="Close">✕</button>
+      <img src="" alt="Enlarged view">
+    </div>
+  </div>
+
+  <!-- RESUME SECTION -->
+  <section class="resume" id="resume">
+    <div class="section-container">
+      <div class="section-header">
+        <h2 class="section-title">Resume</h2>
+        <button class="view-cv-btn" id="viewCvBtn"><i class="fa-solid fa-file"></i> View CV</button>
+        <p class="section-subtitle">A snapshot of my education, experience, and achievements</p>
+      </div>
+
+      <div class="skills-section">
+        <h5 class="skills-heading">Technical Skills</h5>
+        <div class="skills-list">
+          <div class="skill-item">
+            <div class="skill-info"><i class="fa-brands fa-html5 skill-icon"></i><span class="skill-name">HTML</span></div>
+            <div class="skill-bar-container"><div class="skill-bar html-bar"><span class="skill-percentage">28%</span></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-info"><i class="fa-brands fa-css3-alt skill-icon"></i><span class="skill-name">CSS</span></div>
+            <div class="skill-bar-container"><div class="skill-bar css-bar"><span class="skill-percentage">30%</span></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-info"><i class="fa-brands fa-js skill-icon"></i><span class="skill-name">JavaScript</span></div>
+            <div class="skill-bar-container"><div class="skill-bar js-bar"><span class="skill-percentage">5%</span></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-info"><i class="fa-brands fa-java skill-icon"></i><span class="skill-name">Java</span></div>
+            <div class="skill-bar-container"><div class="skill-bar java-bar"><span class="skill-percentage">40%</span></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-info"><i class="fa-solid fa-hashtag skill-icon"></i><span class="skill-name">C#</span></div>
+            <div class="skill-bar-container"><div class="skill-bar csharp-bar"><span class="skill-percentage">40%</span></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-info"><i class="fa-solid fa-database skill-icon"></i><span class="skill-name">MySQL</span></div>
+            <div class="skill-bar-container"><div class="skill-bar mysql-bar"><span class="skill-percentage">38%</span></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-info"><i class="fa-solid fa-wrench skill-icon"></i><span class="skill-name">Bicycle & Motorcycle Mechanic</span></div>
+            <div class="skill-bar-container"><div class="skill-bar mechanic-bar"><span class="skill-percentage">75%</span></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="resume-grid">
+        <!-- Educational Background Column -->
+        <div class="resume-column">
+          <h3 class="resume-column-header">Educational Background</h3>
+          <div class="resume-card" style="background-image: url('Images/dssc background.jpg');">
+            <div class="card-content">
+              <div class="card-logo" style="background-image: url('Images/dssc logo.webp');"></div>
+              <div class="card-info">
+                <h4 class="card-title">College</h4>
+                <p class="card-meta"><i class="fa-solid fa-calendar"></i> 2023 – Present</p>
+                <p class="card-desc">Davao del Sur State College (DSSC)<br>Bachelor of Science in Information Technology (BSIT)<br>Currently 3rd Year Student (SY 2025–2026)</p>
+              </div>
+            </div>
+          </div>
+          <div class="resume-card" style="background-image: url('Images/diltcback.jpg');">
+            <div class="card-content">
+              <div class="card-logo" style="background-image: url('Images/diltc logo.jpg');"></div>
+              <div class="card-info">
+                <h4 class="card-title">Senior High School</h4>
+                <p class="card-meta"><i class="fa-solid fa-calendar"></i> 2020 – 2022</p>
+                <p class="card-desc">Davao del Sur Institute of Languages and Technological College, Inc.<br>Strand: HUMSS</p>
+              </div>
+            </div>
+          </div>
+          <div class="resume-card" style="background-image: url('Images/digonationalback.jpg');">
+            <div class="card-content">
+              <div class="card-logo" style="background-image: url('Images/dcnhslogo.jpg');"></div>
+              <div class="card-info">
+                <h4 class="card-title">Junior High School</h4>
+                <p class="card-meta"><i class="fa-solid fa-calendar"></i> 2016 – 2020</p>
+                <p class="card-desc">Digos City National High School</p>
+              </div>
+            </div>
+          </div>
+          <div class="resume-card" style="background-image: url('Images/pedro garcia back.jpg');">
+            <div class="card-content">
+              <div class="card-logo" style="background-image: url('Images/ElemLogo.jpg');"></div>
+              <div class="card-info">
+                <h4 class="card-title">Elementary School</h4>
+                <p class="card-meta"><i class="fa-solid fa-calendar"></i> 2011 – 2016</p>
+                <p class="card-desc">Pedro S. Garcia Elementary School</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Experience Column -->
+        <div class="resume-column">
+          <h3 class="resume-column-header">Experience</h3>
+          <div class="resume-card" style="background-image: url('Images/bikehiveback.jpg');">
+            <div class="card-content">
+              <div class="card-logo" style="background-image: url('Images/bikehlofgo.jpg');"></div>
+              <div class="card-info">
+                <h4 class="card-title">Bicycle Shop Mechanic</h4>
+                <p class="card-meta"><i class="fa-solid fa-calendar"></i> 2019 – 2024 | Bikehive Bicycle Shop</p>
+                <p class="card-desc">Handles bicycle maintenance, tuning, and repair. Gained strong mechanical and troubleshooting skills.</p>
+              </div>
+            </div>
+          </div>
+          <div class="resume-card" style="background-image: url('Images/cyclist.jpg');">
+            <div class="card-content">
+              <div class="card-logo" style="background-image: url('Images/Bikeme12.jpg');"></div>
+              <div class="card-info">
+                <h4 class="card-title">Cyclist</h4>
+                <p class="card-meta"><i class="fa-solid fa-medal"></i> Active Competitor</p>
+                <p class="card-desc">Competes in MTB and road bike races, building endurance, discipline, and focus.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Achievements Column -->
+        <div class="resume-column">
+          <h3 class="resume-column-header">Achievements</h3>
+          <div class="resume-card" style="background-image: url('Images/bikebikeee.jpg');">
+            <div class="card-content">
+              <div class="card-logo" style="background-image: url('Images/trphy.jpg');"></div>
+              <div class="card-info">
+                <h4 class="card-title">MTB Racing Champion</h4>
+                <p class="card-meta"><i class="fa-solid fa-award"></i> 11 Times Winner</p>
+                <p class="card-desc">Earned multiple trophies and medals in mountain bike competitions, often placing in the Top 10 across various local events.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="cvModal" class="cv-modal">
+    <span class="cv-close" id="cvClose">&times;</span>
+    <img class="cv-modal-content" id="cvImage" src="Images/CV.png" alt="My CV">
+  </div>
+
+
+    <!-- PROJECT SECTION -->
+<section class="projects" id="projects & activities">
+  <div class="section-header">
+    <h2 class="section-title">My Projects</h2>
+    <p class="section-subtitle">Check out my latest work and creations</p>
+  </div>
+
+  <div class="projects-grid">
+
+    <!-- PROJECT 1 -->
+    <div class="project-card">
+      <div class="project-image" onclick="openModal('marketModal')">
+        <img src="Images/market_system.png.png" alt="Market Management System">
+        <div class="project-overlay">
+          <a href="https://drive.google.com/uc?export=download&id=1azNdelPdWyZc-svf-GgHvY933SPb28wT"
+             class="project-link"
+             target="_blank"
+             onclick="event.stopPropagation()">
+            <i class="fas fa-download"></i> Download Demo
+          </a>
+          <a href="#"
+             class="project-link"
+             onclick="event.preventDefault(); event.stopPropagation(); openModal('marketModal')">
+            <i class="fas fa-images"></i> Screenshots
+          </a>
+        </div>
+      </div>
+
+      <div class="project-content">
+        <h3 class="project-title">Market Management System</h3>
+        <p class="project-description">
+          A C# desktop application built with Visual Studio 2022 and MySQL.
+          It manages product listings, sales, inventory, and reports with a secure login system.
+        </p>
+
+        <div class="project-tech">
+          <span class="tech-tag">C#</span>
+          <span class="tech-tag">MySQL</span>
+          <span class="tech-tag">.NET Framework</span>
+          <span class="tech-tag">Windows Forms</span>
+        </div>
+
+        <div class="project-meta">
+          <span class="project-date"><i class="far fa-calendar"></i> February 2025</span>
+          <span class="project-status completed">Completed</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="marketModal" class="modal">
+      <div class="modal-content">
+        <span class="close" onclick="closeModal('marketModal')">&times;</span>
+        <h2 class="modal-title">Market Management System - Screenshots</h2>
+
+        <div class="modal-images">
+          <img src="Images/market1.png" alt="Screenshot 1 - Login Screen" loading="lazy">
+          <img src="Images/market2.png" alt="Screenshot 2 - Dashboard" loading="lazy">
+          <img src="Images/market3.png" alt="Screenshot 3 - Product Management" loading="lazy">
+          <img src="Images/market4.png" alt="Screenshot 4 - Sales Interface" loading="lazy">
+          <img src="Images/market5.png" alt="Screenshot 5 - Inventory" loading="lazy">
+          <img src="Images/market6.png" alt="Screenshot 6 - Reports" loading="lazy">
+          <img src="Images/market7.png" alt="Screenshot 7 - User Management" loading="lazy">
+        </div>
+
+        <a href="https://drive.google.com/uc?export=download&id=1azNdelPdWyZc-svf-GgHvY933SPb28wT"
+           class="download-btn"
+           target="_blank">
+          <i class="fas fa-download"></i> Download Demo
+        </a>
+      </div>
+    </div>
+
+    <!-- PROJECT 2 -->
+    <div class="project-card" id="wix-project">
+      <div class="project-image">
+        <img src="Images/Wixproject.png" alt="Wix Website Project">
+      </div>
+
+      <div class="project-content">
+        <h3 class="project-title">Personal Goal Business Wix Website</h3>
+        <p class="project-description">
+          A responsive personal website built using Wix.
+          It features a modern layout, custom animations, and a clean user interface.
+        </p>
+
+        <div class="project-tech">
+          <span class="tech-tag">Wix</span>
+          <span class="tech-tag">Web Design</span>
+          <span class="tech-tag">UI/UX</span>
+        </div>
+
+        <div class="project-meta">
+          <div class="project-date">
+            <i class="fa-regular fa-calendar"></i> October 2025
+          </div>
+          <div class="project-status completed">In progress</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="wix-modal" class="modal">
+      <div class="modal-content large-modal">
+        <span class="close">&times;</span>
+        <h2>Personal Wix Website</h2>
+        <iframe src="https://sheirwinconde.wixsite.com/bikepath"
+                class="wix-iframe"
+                loading="lazy"></iframe>
+      </div>
+    </div>
+
+    <!-- PROJECT 3 -->
+    <div class="project-card" id="poster-project">
+      <div class="project-image">
+        <img src="Images/projectposter.png" alt="Promotion Poster">
+      </div>
+
+      <div class="project-content">
+        <h3 class="project-title">Promotional Poster Design</h3>
+        <p class="project-description">
+          A creative promotional poster I designed to showcase branding
+          and layout skills using modern design tools.
+        </p>
+
+        <div class="project-tech">
+          <span class="tech-tag">Canva</span>
+          <span class="tech-tag">Graphic Design</span>
+          <span class="tech-tag">Branding</span>
+        </div>
+
+        <div class="project-meta">
+          <span class="project-date"><i class="far fa-calendar"></i> October 2025</span>
+          <span class="project-status completed">Completed</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="poster-modal" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <h2>Promotional Poster</h2>
+    <img src="Images/projectposter.png" alt="Promotional Poster" class="poster-full">
+  </div>
+</div>
+
+
+<!-- ACTIVITIES SECTION -->
+<section class="activities" id="projects & activities">
+  <div class="section-container">
+    <div class="section-header">
+      <h2 class="section-title">My Activities</h2>
+      <p class="section-subtitle">Click an activity to view or test the project</p>
+    </div>
+
+    <div class="activities-grid">
+
+      <!-- Activity 1 -->
+      <div class="activity-card" data-activity="activity1">
+        <div class="activity-card-image">
+          <div class="activity-card-bg"
+               style="background-image: url('IT634-WebSystem/Activity1-2/Act1-2.png');"></div>
+        </div>
+        <div class="activity-card-content">
+          <h3>Activity 1–2</h3>
+          <p>Card Hover Effects</p>
+        </div>
+      </div>
+
+      <!-- Activity 2 -->
+      <div class="activity-card" data-activity="activity3">
+        <div class="activity-card-image">
+          <div class="activity-card-bg"
+               style="background-image: url('IT634-WebSystem/Activity3/act3.png');"></div>
+        </div>
+        <div class="activity-card-content">
+          <h3>Activity 3</h3>
+          <p>Light / Dark Mode Toggle</p>
+        </div>
+      </div>
+
+      <!-- Activity 3 -->
+      <div class="activity-card" data-activity="activity4">
+        <div class="activity-card-image">
+          <div class="activity-card-bg"
+               style="background-image: url('IT634-WebSystem/Activity4/act4.png');"></div>
+        </div>
+        <div class="activity-card-content">
+          <h3>Activity 4</h3>
+          <p>Change Text Function</p>
+        </div>
+      </div>
+
+      <!-- Activity 4 -->
+      <div class="activity-card" data-activity="activity5">
+        <div class="activity-card-image">
+          <div class="activity-card-bg"
+               style="background-image: url('IT634-WebSystem/Activity5/act5.png');"></div>
+        </div>
+        <div class="activity-card-content">
+          <h3>Activity 5</h3>
+          <p>Add / Highlight / Remove Items</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="activity-modal" id="activity-modal">
+  <div class="activity-modal-content">
+    <button class="close-btn" id="close-modal">&times;</button>
+    <div id="activity-details"></div>
+  </div>
+</div>
+
+
+<!-- CONTACT SECTION -->
+<section class="contact" id="contact">
+  <div class="section-container">
+    <div class="section-header">
+      <h2 class="section-title">Let's Connect</h2>
+      <p class="section-subtitle">I'd love to hear from you. Reach out anytime!</p>
+    </div>
+
+    <div class="contact-content">
+      <div class="contact-item">
+        <div class="contact-icon email"><i class="fa-solid fa-envelope"></i></div>
+        <div class="contact-details">
+          <h4>Email</h4>
+          <p>Sheirwinconde@gmail.com</p>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon phone"><i class="fa-solid fa-phone"></i></div>
+        <div class="contact-details">
+          <h4>Phone</h4>
+          <p>+63 946-5153-050</p>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon messenger"><i class="fa-brands fa-facebook-messenger"></i></div>
+        <div class="contact-details">
+          <h4>Messenger</h4>
+          <p>Sheirwin Conde</p>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon location"><i class="fa-solid fa-map-marker-alt"></i></div>
+        <div class="contact-details">
+          <h4>Address</h4>
+          <p>Digos City, Davao del Sur, Philippines</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-content">
+    <p>&copy; 2025 Sheirwin Alegonero Conde. All rights reserved.</p>
+    <p>Made with ❤️ and lots of coffee</p>
+  </div>
+</footer>
+    
+
+  <!-- Game Launch Button -->
+<button class="game-launch-btn" id="gameLaunchBtn" title="Play Mini Game">
+  <i class="fas fa-gamepad"></i>
+</button>
+
+<!-- Game Modal -->
+<div class="game-modal" id="gameModal">
+  <div class="game-modal-overlay" id="gameModalOverlay"></div>
+  <div class="game-modal-content">
+    <button class="game-modal-close" id="gameModalClose">&times;</button>
+    <div class="game-modal-header">
+      <h2>🎮 Bored? Play This Mini Game</h2>
+    </div>
+    <div id="gameContainer" class="game-container"></div>
+  </div>
+</div>
+
+
+  <script src="script.js"></script>
+</body>
+</html>
